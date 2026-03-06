@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Strategy Report Template</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@200;300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=20260306-26" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="page-head reveal">
+        <div class="topline">
+          <div class="topline-left">
+            <span id="brand-name" class="brand-name">STRATEGY</span>
+            <span id="report-tag" class="top-pill">PRODUCT Q&A</span>
+          </div>
+          <div id="deck-tag" class="topline-right">STRATEGY REPORT</div>
+        </div>
+
+        <div class="question-hero">
+          <div id="question-number" class="question-number">01</div>
+          <div class="question-copy">
+            <p class="question-label">Question</p>
+            <h1 id="question-title">Loading report...</h1>
+          </div>
+          <div class="header-actions">
+            <button id="theme-toggle" class="cta-button theme-toggle-button" type="button">
+              Theme: Classic
+            </button>
+            <button id="print-cta" class="cta-button" type="button">
+              Download / Print
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="report-flow" id="report-root" aria-live="polite"></main>
+
+      <footer class="report-footer reveal">
+        <div>
+          <span class="dot"></span>
+          <strong>Reusable report template</strong>
+        </div>
+        <div class="footer-author"></div>
+        <div id="file-name">Source: -</div>
+      </footer>
+    </div>
+
+    <template id="panel-template">
+      <section class="panel reveal">
+        <header class="section-head">
+          <p class="panel-label"></p>
+          <h2 class="panel-title"></h2>
+          <div class="section-rule"></div>
+        </header>
+        <div class="panel-body"></div>
+      </section>
+    </template>
+
+    <script src="script.js?v=20260306-19"></script>
+  </body>
+</html>

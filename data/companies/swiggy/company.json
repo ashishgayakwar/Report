@@ -1,0 +1,35 @@
+{
+  "slug": "swiggy",
+  "name": "Swiggy",
+  "deckTag": "SWIGGY STRATEGY",
+  "cover": {
+    "kicker": "Product Casebook",
+    "title": "Swiggy Product Strategy Compendium",
+    "subtitle": "A curated set of high-rigor PM case answers spanning growth, retention, monetization, marketplace expansion, and operational excellence."
+  },
+  "author": {
+    "name": "Ashish Gayakwar",
+    "role": "AI PRODUCT LEADER",
+    "image": "data/companies/swiggy/assets/author-photo.jpg",
+    "linkedin": "linkedin.com/in/ashishgayakwar"
+  },
+  "charts": {
+    "autoFromTables": true,
+    "minScore": 66,
+    "perQuestionCap": 3,
+    "perSectionCap": 1
+  },
+  "questions": {
+    "dir": "data/companies/swiggy/questions",
+    "files": [
+      "Q01.txt",
+      "Q02.txt",
+      "Q03.txt",
+      "Q04.txt",
+      "Q05.txt",
+      "Q06.txt",
+      "Q07.txt",
+      "Q08.txt"
+    ]
+  }
+}

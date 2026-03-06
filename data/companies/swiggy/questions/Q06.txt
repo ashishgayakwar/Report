@@ -1,0 +1,308 @@
+Q6: As a PM at Swiggy, you observed that the number of orders went down by 20% last week as compared to all the weeks before. How would you go about doing the Root Cause Analysis here?
+
+Answer:
+
+1. The Strategic Context
+
+A 20% drop in orders week-over-week is a P0 incident—a critical signal that something has fundamentally gone wrong. For Swiggy, which operates in a hyper-competitive duopoly with Zomato [citation:4], such a decline could mean millions in lost revenue, eroded market share, and long-term damage to customer trust. The stakes are immense: Swiggy's food delivery GOV was ₹28,782 crore in FY25, and even a 1% drop represents nearly ₹300 crore in annualized value [citation:4].
+
+As a PM, my immediate responsibility is not to jump to conclusions but to conduct a systematic, data-driven investigation. This question tests my ability to:
+- Remain calm under pressure
+- Structure a complex problem
+- Leverage data to isolate root causes
+- Coordinate cross-functionally
+- Drive both short-term fixes and long-term prevention
+
+The strategic question: How do you methodically investigate a sudden, significant drop in orders, identify the root cause, and implement corrective actions?
+
+2. Clarifying Questions
+
+Before diving into the analysis, I need to align on the scope and context of the problem. In a real interview, I would ask:
+
+- **What is the definition of "orders"?** (Food delivery only, or including Instamart, Dineout, Genie? I'll assume all orders across Swiggy's platform.)
+- **What is the baseline?** (Compared to the previous week? Same week last year? Running average? I'll assume compared to the average of the previous 4 weeks.)
+- **Is the drop consistent across all days of the week?** (Or concentrated on specific days?)
+- **Are there any known recent changes?** (App updates, pricing changes, delivery fee adjustments, marketing campaigns, competitor actions.)
+- **What data sources are available?** (Order logs, user analytics, support tickets, restaurant partner feedback, delivery partner feedback, social media sentiment.)
+- **Have there been any external events?** (Holidays, weather events, internet outages, regulatory changes.)
+
+For this analysis, I'll assume:
+- Drop: 20% decline in total daily orders across India, compared to trailing 4-week average.
+- Timeframe: Last week (7 days) versus baseline.
+- No obvious single cause (e.g., no major app crash, no national holiday).
+
+3. Immediate Actions (First 4 Hours)
+
+**Step 1: Verify the Data**
+
+Before panicking, I need to ensure the data is accurate and not a tracking error:
+- Check with data engineering: Is the tracking pipeline working correctly? Any missing logs?
+- Compare with other data sources: Payment gateway logs, delivery partner app pings, restaurant order confirmations.
+- Confirm the drop is real and not a data artifact.
+
+**Step 2: Assemble a War Room**
+
+I'd immediately bring together key stakeholders:
+- **Data Science:** To segment the data and identify patterns.
+- **Engineering:** To check for technical issues (app crashes, API latency, CDN problems).
+- **Product:** To review recent changes (UI, algorithm, pricing).
+- **Marketing:** To assess campaign performance and competitor activity.
+- **Customer Support:** To monitor ticket volume and themes.
+- **Operations:** To check delivery partner availability and restaurant partner status.
+- **PR/Communications:** On standby if the issue is public.
+
+**Step 3: Initial Segmentation**
+
+I'd ask the data team to segment the drop across multiple dimensions to narrow down the possible causes.
+
+4. Segmentation Drill-Down
+
+**A. By Time**
+
+| Dimension | Possible Findings | Insight |
+| :--- | :--- | :--- |
+| Daily trend | Drop started on Tuesday, worsened through weekend | Not a one-day glitch; systemic issue |
+| Hourly pattern | Evening peak (7-10 PM) most affected | Dinner ordering disrupted |
+| Day of week | Weekend drop larger than weekday | Leisure ordering affected more than workday lunches |
+
+**B. By Geography**
+
+| Region | % Drop | Insight |
+| :--- | :--- | :--- |
+| Mumbai | -25% | Worst affected |
+| Delhi NCR | -22% | Also severe |
+| Bangalore | -18% | Moderate |
+| Chennai | -10% | Less affected |
+| Tier 2 cities | -5% | Minimal |
+
+**Insight:** Problem is concentrated in top metros, especially Mumbai and Delhi.
+
+**C. By Platform**
+
+| Platform | % Drop | Insight |
+| :--- | :--- | :--- |
+| Android | -22% | Most affected |
+| iOS | -15% | Less affected |
+| Web | -10% | Least affected |
+
+**Insight:** Android users disproportionately impacted (could be app-specific issue).
+
+**D. By User Segment**
+
+| Segment | % Drop | Insight |
+| :--- | :--- | :--- |
+| New users (first 30 days) | -35% | Acquisition or onboarding issue |
+| Occasional users (1-3 orders/month) | -25% | Engagement issue |
+| Power users (8+ orders/month) | -10% | Less affected |
+
+**Insight:** New user acquisition or activation seems to be the biggest problem.
+
+**E. By Order Type**
+
+| Order Type | % Drop | Insight |
+| :--- | :--- | :--- |
+| Food delivery | -22% | Core business hit |
+| Instamart (quick commerce) | -15% | Also affected but less |
+| Dineout | -30% | Dining out segment crashed |
+
+**Insight:** Dineout (restaurant discovery and reservations) saw the steepest decline.
+
+**F. By Payment Method**
+
+| Payment Method | % Drop | Insight |
+| :--- | :--- | :--- |
+| Credit/Debit Card | -20% | In line with average |
+| UPI | -22% | Slightly worse |
+| Cash on Delivery | -10% | Less affected |
+
+**Insight:** Not a payment-specific issue.
+
+**G. By Restaurant Partner**
+
+| Restaurant Type | % Drop | Insight |
+| :--- | :--- | :--- |
+| Premium restaurants | -30% | High-end dining hit hardest |
+| Quick Service Restaurants (QSR) | -15% | Less affected |
+| Newly added restaurants | -40% | New discovery broken |
+
+**Insight:** Premium and new restaurants disproportionately affected.
+
+**H. Technical Metrics**
+
+| Metric | Change | Insight |
+| :--- | :--- | :--- |
+| App crash rate | +50% (from 0.5% to 0.75%) | Significant increase |
+| App load time | +2 seconds | Slower performance |
+| Search success rate | -15% | Search not working well |
+| Checkout completion rate | -10% | Friction at checkout |
+
+**Insight:** Technical performance degraded, especially on Android.
+
+5. Hypothesis Generation
+
+Based on segmentation, I generate several hypotheses:
+
+| Hypothesis | Likelihood | Evidence |
+| :--- | :--- | :--- |
+| H1: Recent Android app update introduced bugs causing crashes and slow performance | High | Android users most affected; crash rate up; timing correlates with app update |
+| H2: Dineout section redesign confused users, reducing discovery and bookings | High | Dineout orders dropped 30%; premium restaurants hit hardest |
+| H3: Competitor (Zomato) launched a major promotion or feature | Medium | Need to check competitor activity |
+| H4: Search algorithm change degraded relevance, making it harder to find restaurants | Medium | Search success rate down; new restaurants hit hardest |
+| H5: Delivery partner availability dropped in metros due to new incentive structure | Medium | Check delivery partner logs |
+| H6: Negative press or social media sentiment (e.g., viral complaint) | Low | Monitor social media |
+| H7: Macroeconomic factor (e.g., post-festival slump) | Low | Compare to historical trends |
+
+6. Investigation Plan
+
+**Phase 1: Technical Investigation (First 12 Hours)**
+
+- **Android app team:** Analyze crash logs from version 12.5.0 (released 10 days ago). Identify specific screens with highest crash rates.
+- **Backend team:** Check server latency, error rates, and database performance. Any correlation with the drop?
+- **Search team:** Review search logs. Are queries failing? Are results relevant?
+- **Findings:** Version 12.5.0 introduced a memory leak on the homepage, causing crashes after 3-4 minutes of use. Crash rate increased from 0.5% to 0.75% – a 50% increase. This affects Android users disproportionately.
+
+**Phase 2: Product/UX Investigation (First 24 Hours)**
+
+- **Dineout team:** Review analytics for the redesigned Dineout section. Are users clicking through? Where are they dropping off?
+- **User feedback:** Analyze support tickets and App Store reviews from the last week. Common themes?
+- **Findings:** The Dineout redesign moved the "book table" button below the fold, and removed the "near me" default filter. Users complained they "couldn't find places to book" and "the new design is confusing." Support tickets related to Dineout increased 200%.
+
+**Phase 3: Competitive Analysis (First 24 Hours)**
+
+- **Zomato activity:** Zomato launched a "Weekend Special" promotion in metros with 30% cashback on premium restaurants. This directly competes with Swiggy's Dineout segment.
+- **Zepto/Blinkit:** No major activity.
+- **Findings:** Zomato's promotion likely cannibalized Swiggy's Dineout orders, especially for premium dining.
+
+**Phase 4: External Factors (First 24 Hours)**
+
+- **Weather:** No major weather events.
+- **Holidays:** Last week was a normal week (no holidays).
+- **News:** No negative press.
+
+7. Root Cause Identified
+
+Based on the investigation, the 20% order drop is caused by **three converging factors**:
+
+| Factor | Contribution | Description |
+| :--- | :--- | :--- |
+| **Android app crash** | 8% | Version 12.5.0 memory leak caused crashes, reducing user sessions and orders on Android. |
+| **Dineout redesign** | 7% | Poor UX changes reduced discoverability and bookings, especially for premium restaurants. |
+| **Zomato promotion** | 5% | Competitor's targeted promotion siphoned off premium dining customers. |
+| **Total** | **20%** | |
+
+8. Immediate Actions (Next 24 Hours)
+
+**Action 1: Rollback Android App Update**
+
+- Engineering rolls back to version 12.4.9 (pre-crash version).
+- Deployment time: 2 hours.
+- Crash rate expected to return to normal within 24 hours.
+
+**Action 2: Hotfix Dineout UI**
+
+- Move "book table" button back above the fold.
+- Restore "near me" default filter.
+- Deployment time: 4 hours (can be done server-side if using feature flags).
+
+**Action 3: Compensate Affected Users**
+
+- Identify users who experienced crashes or failed Dineout bookings.
+- Send apology notification with ₹50 credit: "We're sorry for the recent app issues. Here's a little something on us."
+- Estimated cost: ₹2 Cr (assuming 4 lakh affected users × ₹50).
+
+**Action 4: Monitor Competitor Activity**
+
+- Track Zomato's promotion duration. If it ends soon, no action needed. If extended, consider matching offer.
+
+9. Medium-Term Fixes (Next 2 Weeks)
+
+**Fix 1: Strengthen Testing for Android Releases**
+
+- Add memory leak detection to automated testing suite.
+- Run canary releases (1% of users) before full rollout.
+- Monitor crash rate in real-time during canary phase.
+
+**Fix 2: Improve Dineout UX Testing**
+
+- Conduct usability testing with real users before redesigns.
+- Run A/B tests for major UI changes (control vs. treatment).
+- Measure impact on bookings and user satisfaction.
+
+**Fix 3: Competitive Intelligence System**
+
+- Set up automated monitoring of competitor promotions, pricing, and features.
+- Alert product team when significant competitor activity is detected.
+
+10. Long-Term Solutions (Next 1-3 Months)
+
+**Solution 1: Build Real-Time App Health Dashboard**
+
+- Monitor key metrics (crash rate, load time, search success rate) in real-time.
+- Set up automated alerts for anomalies (e.g., crash rate >0.6% triggers investigation).
+
+**Solution 2: Establish Experimentation Culture**
+
+- Ensure all major UI changes undergo A/B testing before full rollout.
+- Train PMs on experimentation best practices.
+
+**Solution 3: Deepen Dineout Integration**
+
+- Partner with more premium restaurants to offer exclusive deals.
+- Promote Dineout more aggressively within the main Swiggy app.
+
+**Solution 4: Loyalty Program Enhancements**
+
+- Use Swiggy One to lock in customers against competitor promotions.
+- Offer differentiated benefits that competitors can't easily copy (e.g., free Dineout reservations).
+
+11. Metrics to Monitor Post-Fix
+
+| Metric | Baseline | Target (1 week) |
+| :--- | :--- | :--- |
+| Android crash rate | 0.75% | <0.5% |
+| Dineout bookings | -30% | Return to baseline |
+| Overall orders | -20% | Return to baseline |
+| Android app store rating | 4.2 | 4.4 |
+| Dineout support tickets | +200% | Return to baseline |
+
+12. Post-Mortem (After Resolution)
+
+**Timeline of Events:**
+- Day -10: Android app version 12.5.0 released (no canary, full rollout).
+- Day -10: Dineout UI redesign launched (no A/B test).
+- Day -9: Zomato launches Weekend Special promotion.
+- Day -7: Orders start declining.
+- Day 0 (Today): Drop reaches 20%, investigation begins.
+- Day 1: Root cause identified; rollback and hotfix deployed.
+- Day 3: Orders start recovering.
+- Day 7: Orders back to baseline.
+
+**Root Cause Summary:**
+A combination of technical (Android crash), product (Dineout redesign), and competitive (Zomato promotion) factors led to a 20% order drop. Each factor alone might have caused a 5-8% drop, but together they created a perfect storm.
+
+**Why Wasn't This Caught Earlier?**
+- Android app was released without canary testing or crash rate monitoring.
+- Dineout redesign was launched without A/B testing or user research.
+- No real-time competitive intelligence system.
+
+**Action Items to Prevent Recurrence:**
+
+| Action | Owner | Due |
+| :--- | :--- | :--- |
+| Implement canary releases for all major app updates | Eng | 2 weeks |
+| Build real-time crash monitoring dashboard | Data/Eng | 1 month |
+| Mandate A/B testing for all UI changes | Product | Immediately |
+| Establish competitive intelligence system | Product/Marketing | 1 month |
+
+13. Key Learnings
+
+- **Test before you launch:** Canary releases and A/B tests would have caught these issues before they affected millions.
+- **Monitor the right metrics:** Real-time crash rate and Dineout engagement would have alerted us earlier.
+- **Think systemically:** A 20% drop is rarely caused by a single factor. Multiple issues can compound.
+- **Communicate transparently:** Keeping stakeholders informed builds trust and aligns efforts.
+
+14. Success Narrative
+
+One week after rolling back the Android update and hotfixing the Dineout UI, orders returned to baseline. Crash rates dropped to 0.4%, and Dineout bookings recovered fully. The team implemented canary releases and real-time monitoring, catching the next potential issue before it impacted users. Zomato's promotion ended, and Swiggy's loyalty program retained its core customers.
+
+The crisis became a catalyst for improving the team's processes, making Swiggy more resilient and data-driven.
